@@ -1,11 +1,9 @@
 import express from "express";
-
 import {
-    getProfile,
-    updateProfile,
-    followUser,
-    unfollowUser
-} from "../controllers/userController.js";
+  registerUser,
+  loginUser,
+  getMe,
+} from "../controllers/authController.js";
 
 import protect from "../middleware/authMiddleware.js";
 
@@ -16,9 +14,5 @@ router.post("/register", registerUser);
 router.post("/login", loginUser);
 
 router.get("/me", protect, getMe);
-
-router.put("/follow/:id", protect, followUser);
-
-router.put("/unfollow/:id", protect, unfollowUser);
 
 export default router;
